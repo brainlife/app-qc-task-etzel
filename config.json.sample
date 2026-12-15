@@ -1,0 +1,8 @@
+{
+ "regressors": "confounds/regressors.tsv",
+ "events": "task/events.tsv",
+ "bold": "bold/bold.nii.gz",
+ "tr": "",
+ "expected_trials": "CONTROL:24,TASK:40",
+ "_inputs": [{"id": "task", "meta": {"subject": "10506", "RepetitionTime": 2}}]
+}
