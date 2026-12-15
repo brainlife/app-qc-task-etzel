@@ -174,7 +174,7 @@ def volume_figures(outdir, bold):
     zooms = img.header.get_zooms()[:3]
     i, j, k = [s // 2 for s in mean.shape]
     stats = {}
-    brain = mean > np.percentile(mean[mean > 0], 25) if (mean > 0).any() else mean > 0
+    brain = mean > 0.3 * np.percentile(mean, 99)   # rough brain mask: works for raw and fMRIPrep (zero background) runs
     for name, vol, lim, cmap in (("mean", mean, (0, np.percentile(mean[brain], 99) if brain.any() else 1), "gray"),
                                  ("sd", sd, (0, np.percentile(sd[brain], 99) if brain.any() else 1), "gray"),
                                  ("tsnr", tsnr, (0, 150), tsnr_cmap())):
