@@ -323,9 +323,9 @@ def main():
 
     tags = ["qc-" + rating, "etzel-task-qc"]
     meta = {"qc": verdict}
-    messages = [{"type": "success" if rating == "include" else "error",
+    messages = [{"type": "success" if rating == "include" else "warning",
                  "msg": "Task QC rating: %s (image check D still to do)" % rating.upper()}]
-    messages += [{"type": "error", "msg": "exclude: " + r} for r in exclude]
+    messages += [{"type": "warning", "msg": "exclude: " + r} for r in exclude]
     json.dump({"brainlife": messages, "report": {"tags": tags, "meta": meta},
                "regressors": {"tags": tags, "meta": meta}}, open("product.json", "w"), indent=1)
     print("++ rating: %s" % rating)
