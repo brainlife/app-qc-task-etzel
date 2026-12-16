@@ -7,4 +7,6 @@ set -e
 
 PY_IMAGE=docker://brainlife/fsl:6.0.7.22
 
-singularity exec -e "$PY_IMAGE" bash -c 'MPLBACKEND=Agg $FSLDIR/bin/python "$0"' "$(dirname "$0")/run.py"
+# Call FSL's Python directly: brainlife's singularity wrapper on some clusters re-splits its
+# arguments, which breaks 'bash -c "..."'. run.py selects the Agg backend itself.
+singularity exec -e "$PY_IMAGE" /usr/local/fsl/bin/python "$(dirname "$0")/run.py"
