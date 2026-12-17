@@ -45,6 +45,20 @@ Both outputs carry the tag `qc-include` or `qc-exclude`, with the measures in `m
 - **D.** The temporal mean should resemble the template anatomy; in the standard deviation, vessels and the
   brain edge should be brightest; tSNR should be high and even in grey matter. Judged by eye.
 
+## Example results
+
+Test runs on brainlife.io (quartz @ IU, December 2026) on three subjects of [ds000030](https://openneuro.org/datasets/ds000030) (UCLA Consortium for Neuropsychiatric Phenomics, the source of the Open QC task data), the paired-associates encoding task (`pamenc`).
+The inputs came from the fMRIPrep App on brainlife.io.
+
+| Subject | Rating | Censored (FD > 0.9 mm) | Usable trials | Missed responses | Median tSNR in brain |
+|---|---|---|---|---|---|
+| 10506 | include | 0 of 242 | 64 of 64 | 0 | 57.8 |
+| 10517 | include | 0 of 242 | 64 of 64 | 1 | 82.0 |
+| 10523 | include | 0 of 242 | 64 of 64 | 1 | 65.9 |
+
+Trial counts matched the expected `CONTROL:24,TASK:40` in all three. The mean, sd and tSNR images (criterion D)
+are in the report, to judge by eye. Each data object carries a `qc-<rating>` tag, and every metric is in `meta.qc`.
+
 ## Running locally
 
 ```
